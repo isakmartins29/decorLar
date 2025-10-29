@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecorLAR - Móveis e Decoração</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Modal de Login -->
+    <div id="loginModal" class="modal-login">
+        <div class="login-container">
+            <div class="login-box">
+                <h1>DecorLAR</h1>
+                <p class="login-subtitle">Seu lar, seu estilo</p>
+
+                <div class="login-tabs">
+                    <button class="login-tab-btn active" data-tab="login">Login</button>
+                    <button class="login-tab-btn" data-tab="registro">Registro</button>
+                </div>
+
+                <!-- Aba de Login -->
+                <div id="login-tab" class="login-tab-content active">
+                    <form id="loginForm">
+                        <input type="email" placeholder="Email" required>
+                        <input type="password" placeholder="Senha" required>
+                        
+                        <div class="user-type-selector">
+                            <label>
+                                <input type="radio" name="userType" value="cliente" checked>
+                                👤 Cliente
+                            </label>
+                            <label>
+                                <input type="radio" name="userType" value="vendedor">
+                                🏪 Vendedor
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-login">Entrar</button>
+                    </form>
+                </div>
+
+                <!-- Aba de Registro -->
+                <div id="registro-tab" class="login-tab-content">
+                    <form id="registroForm">
+                        <input type="text" placeholder="Nome Completo" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="password" placeholder="Senha" required>
+                        <input type="password" placeholder="Confirmar Senha" required>
+                        
+                        <div class="user-type-selector">
+                            <label>
+                                <input type="radio" name="registroType" value="cliente" checked>
+                                👤 Cliente
+                            </label>
+                            <label>
+                                <input type="radio" name="registroType" value="vendedor">
+                                🏪 Vendedor
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-login">Criar Conta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegação -->
+    <nav class="navbar" id="navbar" style="display: none;">
+        <div class="nav-container">
+            <div class="logo" onclick="voltarHome()">
+                <h1>DecorLAR</h1>
+                <p class="tagline">Seu lar, seu estilo</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link" onclick="voltarHome()">Home</a></li>
+                <li><a href="#produtos" class="nav-link" id="linkProdutos">Produtos</a></li>
+                <li><a href="#sobre" class="nav-link" id="linkSobre">Sobre</a></li>
+                <li><a href="#contato" class="nav-link" id="linkContato">Contato</a></li>
+                <li><a href="#" class="nav-link" id="linkVendedor" style="display: none;" onclick="abrirVendedor(event)">Meus Produtos</a></li>
+            </ul>
+            <div class="user-menu">
+                <span id="userNameDisplay" class="user-name"></span>
+                <div class="carrinho-icon" id="carrinhoIcon" style="display: none;">
+                    <span class="carrinho-count">0</span>
+                    🛒
+                </div>
+                <button class="btn-logout" onclick="logout()">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal (Oculto até login) -->
+    <div id="mainContent" style="display: none;">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2 class="hero-title">Transforme seu Lar</h2>
+                <p class="hero-subtitle">Móveis e decorações de qualidade para criar o espaço dos seus sonhos</p>
+                <button class="btn-hero" onclick="document.getElementById('produtos').scrollIntoView({behavior: 'smooth'})">Explorar Produtos</button>
+            </div>
+            <div class="hero-background">
+                <div class="geometric-shape shape-1"></div>
+                <div class="geometric-shape shape-2"></div>
+                <div class="geometric-shape shape-3"></div>
+            </div>
+        </section>
+
+        <!-- Filtros e Busca -->
+        <section class="filtros-section">
+            <div class="filtros-container">
+                <input type="text" id="busca" class="busca-input" placeholder="Buscar produtos...">
+                <div class="filtros">
+                    <button class="filtro-btn active" data-filtro="todos">Todos</button>
+                    <button class="filtro-btn" data-filtro="sofas">Sofás</button>
+                    <button class="filtro-btn" data-filtro="mesas">Mesas</button>
+                    <button class="filtro-btn" data-filtro="cadeiras">Cadeiras</button>
+                    <button class="filtro-btn" data-filtro="decoracao">Decoração</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produtos -->
+        <section id="produtos" class="produtos-section">
+            <h2 class="section-title">Nossos Produtos</h2>
+            <div class="produtos-grid" id="produtosGrid">
+                <!-- Produtos serão inseridos aqui via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Seção de Vendedor -->
+        <section id="vendedor-section" class="vendedor-section" style="display: none;">
+            <div class="vendedor-container">
+                <h2 class="section-title">Painel do Vendedor</h2>
+                
+                <div class="vendedor-tabs">
+                    <button class="vendedor-tab-btn active" data-tab="vender">Vender Produto</button>
+                    <button class="vendedor-tab-btn" data-tab="meus-produtos">Meus Produtos</button>
+                </div>
+
+                <!-- Aba: Vender Produto -->
+                <div id="vender-tab" class="vendedor-tab-content active">
+                    <form id="formVenderProduto" class="form-vender">
+                        <div class="form-group">
+                            <label>Nome do Produto *</label>
+                            <input type="text" placeholder="Ex: Sofá Confortável" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Descrição *</label>
+                            <textarea placeholder="Descreva seu produto..." rows="4" required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Preço (R$) *</label>
+                                <input type="number" placeholder="0.00" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Desconto (%) *</label>
+                                <input type="number" placeholder="0" min="0" max="100" value="0" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Categoria *</label>
+                            <select required>
+                                <option value="">Selecione uma categoria</option>
+                                <option value="sofas">Sofás</option>
+                                <option value="mesas">Mesas</option>
+                                <option value="cadeiras">Cadeiras</option>
+                                <option value="decoracao">Decoração</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Cores Disponíveis *</label>
+                            <input type="text" placeholder="Ex: Marrom, Cinza, Preto (separadas por vírgula)" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>URL da Imagem *</label>
+                            <input type="url" placeholder="https://exemplo.com/imagem.jpg" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Avaliação (Estrelas) *</label>
+                            <select required>
+                                <option value="">Selecione</option>
+                                <option value="3">⭐⭐⭐ (3.0)</option>
+                                <option value="3.5">⭐⭐⭐☆ (3.5)</option>
+                                <option value="4">⭐⭐⭐⭐ (4.0)</option>
+                                <option value="4.5">⭐⭐⭐⭐☆ (4.5)</option>
+                                <option value="5">⭐⭐⭐⭐⭐ (5.0)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-vender">📦 Publicar Produto</button>
+                    </form>
+                </div>
+
+                <!-- Aba: Meus Produtos -->
+                <div id="meus-produtos-tab" class="vendedor-tab-content">
+                    <div id="meusProdutosContainer" class="meus-produtos-grid">
+                        <!-- Produtos do vendedor serão listados aqui -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre -->
+        <section id="sobre" class="sobre-section">
+            <div class="sobre-container">
+                <h2 class="section-title">Sobre a DecorLAR</h2>
+                <p class="sobre-text">
+                    A DecorLAR é sua loja online de confiança para móveis e decoração. Com mais de 10 anos de experiência, 
+                    oferecemos produtos de qualidade com preços acessíveis. Nosso objetivo é transformar casas em lares aconchegantes 
+                    e cheios de estilo.
+                </p>
+                <div class="sobre-stats">
+                    <div class="stat">
+                        <h3>500+</h3>
+                        <p>Produtos</p>
+                    </div>
+                    <div class="stat">
+                        <h3>10K+</h3>
+                        <p>Clientes Satisfeitos</p>
+                    </div>
+                    <div class="stat">
+                        <h3>100%</h3>
+                        <p>Qualidade Garantida</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato" class="contato-section">
+            <h2 class="section-title">Entre em Contato</h2>
+            <form class="contato-form" id="contatoForm">
+                <input type="text" placeholder="Seu Nome" required>
+                <input type="email" placeholder="Seu Email" required>
+                <textarea placeholder="Sua Mensagem" rows="5" required></textarea>
+                <button type="submit" class="btn-submit">Enviar Mensagem</button>
+            </form>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 DecorLAR - Todos os direitos reservados.</p>
+            <p>Desenvolvido com ❤️ para criar lares mais bonitos</p>
+        </footer>
+
+        <!-- Modal do Carrinho -->
+        <div id="carrinhoModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Seu Carrinho</h2>
+                <div id="carrinhoItems"></div>
+                <div class="modal-total">
+                    <h3>Total: R$ <span id="totalCarrinho">0.00</span></h3>
+                </div>
+                <button class="btn-checkout">Finalizar Compra</button>
+            </div>
+        </div>
+
+        <!-- Modal de Detalhes do Produto -->
+        <div id="produtoModal" class="modal-produto">
+            <div class="modal-produto-content">
+                <span class="close-produto">&times;</span>
+                <div class="produto-detalhes-container">
+                    <div class="produto-imagem-grande">
+                        <img id="produtoImagemGrande" src="" alt="Produto">
+                    </div>
+                    <div class="produto-info-detalhes">
+                        <h2 id="produtoNomeDetalhes"></h2>
+                        <p id="produtoDescricaoDetalhes"></p>
+                        <div id="produtoRatingDetalhes" class="produto-rating"></div>
+                        <p id="produtoPrecoDetalhes" class="preco-grande"></p>
+
+                        <!-- Seleção de Cores -->
+                        <div class="produto-opcoes">
+                            <h3>Escolha a Cor:</h3>
+                            <div id="coresContainer" class="cores-container">
+                                <!-- Cores serão inseridas aqui -->
+                            </div>
+                        </div>
+
+                        <!-- Detalhes Adicionais -->
+                        <div class="produto-opcoes">
+                            <h3>Detalhes do Produto:</h3>
+                            <div id="detalhesContainer" class="detalhes-container">
+                                <!-- Detalhes serão inseridos aqui -->
+                            </div>
+                        </div>
+
+                        <!-- Quantidade -->
+                        <div class="produto-opcoes">
+                            <h3>Quantidade:</h3>
+                            <div class="quantidade-selector">
+                                <button onclick="diminuirQuantidade()">-</button>
+                                <input type="number" id="quantidadeInput" value="1" min="1">
+                                <button onclick="aumentarQuantidade()">+</button>
+                            </div>
+                        </div>
+
+                        <button class="btn-adicionar-detalhes" onclick="adicionarAoCarrinhoDetalhes()">
+                            🛒 Adicionar ao Carrinho
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
